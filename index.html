@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sobra – organização financeira pessoal</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&display=swap">
+<style>
+:root{--bg:#f3f5fb;--card:#fff;--ink:#121a33;--mut:#5d6788;--line:#dfe3f0;--pri:#3346d3;--pri-t:#fff;--amb:#f2b134;--red:#d6455d;--grn:#1f9d6b;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1325;--card:#171e38;--ink:#eef0fa;--mut:#9aa4c7;--line:#2a3354;--pri:#7d8bff;--pri-t:#0e1325;--red:#ff7088;--grn:#4cd1a0}}
+:root[data-theme="dark"]{--bg:#0e1325;--card:#171e38;--ink:#eef0fa;--mut:#9aa4c7;--line:#2a3354;--pri:#7d8bff;--pri-t:#0e1325;--red:#ff7088;--grn:#4cd1a0}
+html{scroll-padding-top:env(safe-area-inset-top,0px);color-scheme:light dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,.big{font-family:"Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em}
+.wrap{max-width:720px;margin:0 auto;padding:0 18px}
+.hero{padding:44px 0 28px}
+.logo{font:800 22px "Bricolage Grotesque",system-ui,sans-serif}
+h1{font-size:clamp(34px,9vw,52px);line-height:1.04;margin:28px 0 14px;font-weight:800}
+.hero p{color:var(--mut);max-width:46ch;margin:0 0 22px}
+.btn{display:inline-block;background:var(--pri);color:var(--pri-t);border:0;border-radius:12px;padding:13px 20px;font:600 16px inherit;font-family:inherit;text-decoration:none;cursor:pointer}
+.btn:focus-visible,input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
+.feats{display:grid;gap:10px;margin:26px 0 0;padding:0;list-style:none}
+.feats li{border-left:3px solid var(--amb);padding:2px 0 2px 12px;color:var(--mut)}
+.feats b{color:var(--ink)}
+.app{padding:26px 0 60px}
+.bar-top{flex-wrap:wrap;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.bar-top h2{margin:0;font-size:24px}
+[hidden]{display:none!important}
+.mes{display:flex;align-items:center;gap:6px}
+.mes button{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:10px;width:40px;height:40px;font-size:18px;cursor:pointer}
+.mes span{min-width:112px;text-align:center;font-weight:600;text-transform:capitalize}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
+.sobra .lbl{color:var(--mut);font-size:14px}
+.big{font-size:clamp(40px,12vw,60px);font-weight:800;line-height:1.05;margin:2px 0 14px}
+.pos{color:var(--grn)}.neg{color:var(--red)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.two .card{margin:0}
+.two b{display:block;font-size:20px}
+.seg{display:flex;height:16px;border-radius:8px;overflow:hidden;background:var(--line);margin:6px 0 12px}
+.seg i{display:block;height:100%}
+.leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--mut)}
+.leg span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--c);margin-right:6px}
+h3{margin:0 0 12px;font-size:17px;font-family:"Bricolage Grotesque",system-ui,sans-serif}
+form{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{font-size:13px;color:var(--mut);display:grid;gap:4px}
+input,select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px;width:100%;min-width:0}
+.tipo{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.tipo button{border:0;background:transparent;color:var(--mut);padding:11px;font:600 15px inherit;font-family:inherit;cursor:pointer}
+.tipo button[aria-pressed="true"]{background:var(--pri);color:var(--pri-t)}
+.item{display:flex;align-items:center;gap:10px;padding:11px 0;border-top:1px solid var(--line)}
+.item:first-of-type{border-top:0}
+.item .d{flex:1;min-width:0}.item .d div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item small{color:var(--mut)}
+.item .v{font-weight:700;white-space:nowrap}
+.x{background:none;border:0;color:var(--mut);font-size:20px;width:36px;height:36px;cursor:pointer}
+.vazio{color:var(--mut);margin:0}
+.meta-bar{height:12px;background:var(--line);border-radius:6px;overflow:hidden;margin:10px 0 6px}
+.meta-bar i{display:block;height:100%;background:var(--amb)}
+.nota{color:var(--mut);font-size:13px;text-align:center;margin-top:20px}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<div class="logo">Sobra</div>
+<h1>Veja quanto sobra no fim do mês.</h1>
+<p>Registre o que entra e o que sai, controle parcelas do cartão e acompanhe suas metas em um só lugar.</p>
+<a class="btn" href="#entrar">Abrir meu painel</a>
+<ul class="feats">
+<li><b>Receitas e despesas</b> por categoria, mês a mês.</li>
+<li><b>Parcelas</b> lançadas automaticamente nos meses seguintes.</li>
+<li><b>Metas</b> com barra de progresso.</li>
+</ul>
+</div></header>
+
+<section class="app" id="entrar"><div class="wrap"><div class="card"><h3>Entre ou crie sua conta</h3>
+<form onsubmit="return false"><label>E-mail<input id="em" type="email" autocomplete="email" inputmode="email"></label>
+<label>Senha (mínimo 6 caracteres)<input id="pw" type="password" autocomplete="current-password"></label>
+<div class="row"><button class="btn" id="btnEntrar" type="button">Entrar</button><button class="btn" id="btnCriar" type="button" style="background:transparent;color:var(--pri);border:1px solid var(--pri)">Criar conta</button></div>
+<p id="amsg" class="vazio" role="status"></p></form></div></div></section>
+<main class="app" id="painel" hidden><div class="wrap">
+<div class="bar-top"><h2>Meu painel</h2><button class="x" id="sair" style="width:auto;font-size:14px">Sair</button>
+<div class="mes"><button id="prev" aria-label="Mês anterior">‹</button><span id="mesTxt"></span><button id="next" aria-label="Próximo mês">›</button></div></div>
+
+<section class="card sobra"><div class="lbl">Sobra do mês</div><div class="big" id="sobra">R$ 0,00</div>
+<div class="seg" id="seg"></div><div class="leg" id="leg"></div></section>
+
+<div class="two"><div class="card"><small class="lbl">Receitas</small><b class="pos" id="rec">R$ 0,00</b></div>
+<div class="card"><small class="lbl">Despesas</small><b class="neg" id="des">R$ 0,00</b></div></div>
+
+<section class="card"><h3>Novo lançamento</h3>
+<form id="f">
+<div class="tipo"><button type="button" data-t="d" aria-pressed="true">Despesa</button><button type="button" data-t="r" aria-pressed="false">Receita</button></div>
+<label>Descrição<input id="desc" required maxlength="60" placeholder="Ex.: Mercado"></label>
+<div class="row"><label>Valor total (R$)<input id="val" type="number" step="0.01" min="0.01" inputmode="decimal" required></label>
+<label>Data<input id="data" type="date" required></label></div>
+<div class="row"><label>Categoria<select id="cat"></select></label>
+<label>Parcelas<input id="par" type="number" min="1" max="48" value="1" inputmode="numeric"></label></div>
+<button class="btn" type="submit">Salvar lançamento</button>
+</form></section>
+
+<section class="card"><h3>Lançamentos do mês</h3><div id="lista"></div></section>
+
+<section class="card"><h3>Meta financeira</h3><div id="meta"></div></section>
+
+<p id="erro" class="vazio" role="alert" style="color:var(--red)"></p>
+</div></main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+var SB_URL="https://mxfmkqtaiwpqvyuahbif.supabase.co";
+var SB_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im14Zm1rcXRhaXdwcXZ5dWFoYmlmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY0ODY4MjcsImV4cCI6MjExMjA2MjgyN30.Vp8NHTrS8k92nxung4b-iIg3ytrzqdYT4x8dz2ZVAdY";
+var sb=window.supabase.createClient(SB_URL,SB_KEY);
+var CATS={Moradia:"#3346d3",Mercado:"#1f9d6b",Transporte:"#f2b134",Cartão:"#d6455d",Lazer:"#9b5de5",Saúde:"#00a6c8",Outros:"#8a93b2",Salário:"#1f9d6b"};
+var DESP=["Moradia","Mercado","Transporte","Cartão","Lazer","Saúde","Outros"],REC=["Salário","Outros"];
+var S={tx:[],meta:null},uid=null,tipo="d",hoje=new Date(),mes=hoje.getFullYear()+"-"+String(hoje.getMonth()+1).padStart(2,"0");
+var $=function(i){return document.getElementById(i)};
+var brl=function(n){return n.toLocaleString("pt-BR",{style:"currency",currency:"BRL"})};
+function esc(s){var d=document.createElement("div");d.textContent=s;return d.innerHTML}
+function aviso(el,msg,ok){el.textContent=msg;el.style.color=ok?"var(--grn)":"var(--red)"}
+function fillCats(){$("cat").innerHTML=(tipo==="d"?DESP:REC).map(function(c){return"<option>"+c+"</option>"}).join("")}
+function addMes(ym,n){var p=ym.split("-"),d=new Date(+p[0],+p[1]-1+n,1);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")}
+
+/* ---------- Autenticação ---------- */
+async function entrar(criar){
+ var em=$("em").value.trim(),pw=$("pw").value,msg=$("amsg");
+ if(!em||pw.length<6){aviso(msg,"Informe o e-mail e uma senha com 6 caracteres ou mais.");return}
+ aviso(msg,"Aguarde…",true);
+ var r=criar?await sb.auth.signUp({email:em,password:pw}):await sb.auth.signInWithPassword({email:em,password:pw});
+ if(r.error){aviso(msg,r.error.message.indexOf("Invalid login")>=0?"E-mail ou senha incorretos.":r.error.message);return}
+ if(criar&&!r.data.session){aviso(msg,"Conta criada. Confirme pelo link enviado ao seu e-mail e depois toque em Entrar.",true)}
+}
+$("btnEntrar").onclick=function(){entrar(false)};
+$("btnCriar").onclick=function(){entrar(true)};
+$("sair").onclick=function(){sb.auth.signOut()};
+async function setSessao(s){
+ uid=s?s.user.id:null;
+ $("entrar").hidden=!!s;$("painel").hidden=!s;
+ document.querySelector(".hero .btn").setAttribute("href",s?"#painel":"#entrar");
+ if(s){await carregar()}else{S={tx:[],meta:null}}
+}
+sb.auth.onAuthStateChange(function(_e,s){setTimeout(function(){setSessao(s)},0)});
+sb.auth.getSession().then(function(r){setSessao(r.data.session)});
+
+/* ---------- Dados ---------- */
+async function carregar(){
+ var a=await sb.from("lancamentos").select("*").order("data",{ascending:false});
+ var b=await sb.from("metas").select("*").maybeSingle();
+ if(a.error||b.error){$("erro").textContent="Não foi possível carregar seus dados. Verifique a conexão e tente de novo."}else{$("erro").textContent=""}
+ S.tx=(a.data||[]).map(function(x){return{id:x.id,t:x.tipo,desc:x.descricao,cents:x.centavos,cat:x.categoria,date:x.data}});
+ S.meta=b.data||null;render();
+}
+document.querySelectorAll(".tipo button").forEach(function(b){b.onclick=function(){tipo=b.dataset.t;document.querySelectorAll(".tipo button").forEach(function(x){x.setAttribute("aria-pressed",x===b)});fillCats()}});
+$("prev").onclick=function(){mes=addMes(mes,-1);render()};$("next").onclick=function(){mes=addMes(mes,1);render()};
+$("data").value=hoje.toISOString().slice(0,10);
+$("f").onsubmit=async function(e){e.preventDefault();
+ var total=Math.round(parseFloat($("val").value)*100),n=Math.max(1,Math.min(48,parseInt($("par").value)||1)),d=$("data").value,base=Math.floor(total/n),resto=total-base*n,rows=[];
+ if(!(total>0)||!d)return;
+ for(var i=0;i<n;i++){var p=d.split("-"),dt=new Date(+p[0],+p[1]-1+i,Math.min(+p[2],28));
+  rows.push({tipo:tipo,descricao:$("desc").value.trim()+(n>1?" ("+(i+1)+"/"+n+")":""),centavos:base+(i===0?resto:0),categoria:$("cat").value,data:dt.getFullYear()+"-"+String(dt.getMonth()+1).padStart(2,"0")+"-"+String(dt.getDate()).padStart(2,"0")})}
+ var r=await sb.from("lancamentos").insert(rows);
+ if(r.error){$("erro").textContent="Não foi possível salvar. Tente de novo.";return}
+ $("desc").value="";$("val").value="";$("par").value=1;mes=d.slice(0,7);carregar()};
+
+/* ---------- Tela ---------- */
+function render(){
+ var m=new Date(+mes.slice(0,4),+mes.slice(5)-1,1);
+ $("mesTxt").textContent=m.toLocaleDateString("pt-BR",{month:"long",year:"numeric"});
+ var L=S.tx.filter(function(x){return x.date.slice(0,7)===mes});
+ var r=0,d=0,por={};L.forEach(function(x){if(x.t==="r")r+=x.cents;else{d+=x.cents;por[x.cat]=(por[x.cat]||0)+x.cents}});
+ var s=(r-d)/100;$("sobra").textContent=brl(s);$("sobra").className="big "+(s>=0?"pos":"neg");
+ $("rec").textContent=brl(r/100);$("des").textContent=brl(d/100);
+ var cs=Object.keys(por).sort(function(a,b){return por[b]-por[a]});
+ $("seg").innerHTML=cs.map(function(c){return'<i style="width:'+(por[c]/d*100)+'%;background:'+(CATS[c]||"#8a93b2")+'" title="'+esc(c)+'"></i>'}).join("");
+ $("leg").innerHTML=cs.length?cs.map(function(c){return'<span style="--c:'+(CATS[c]||"#8a93b2")+'">'+esc(c)+" "+Math.round(por[c]/d*100)+"%</span>"}).join(""):"Sem despesas neste mês.";
+ $("lista").innerHTML=L.length?L.map(function(x){return'<div class="item"><div class="d"><div>'+esc(x.desc)+"</div><small>"+esc(x.cat)+" · "+x.date.split("-").reverse().slice(0,2).join("/")+'</small></div><div class="v '+(x.t==="r"?"pos":"neg")+'">'+(x.t==="r"?"+":"−")+brl(x.cents/100)+'</div><button class="x" data-id="'+esc(x.id)+'" aria-label="Excluir">×</button></div>'}).join(""):'<p class="vazio">Nenhum lançamento neste mês. Use o formulário acima para adicionar o primeiro.</p>';
+ document.querySelectorAll("#lista .x").forEach(function(b){b.onclick=async function(){await sb.from("lancamentos").delete().eq("id",b.dataset.id);carregar()}});
+ renderMeta()}
+function renderMeta(){var g=S.meta,el=$("meta");
+ if(!g){el.innerHTML='<form id="mf"><label>Nome da meta<input id="mn" required maxlength="40" placeholder="Ex.: Reserva de emergência"></label><label>Valor da meta (R$)<input id="ma" type="number" min="1" step="0.01" inputmode="decimal" required></label><button class="btn" type="submit">Criar meta</button></form>';
+  $("mf").onsubmit=async function(e){e.preventDefault();await sb.from("metas").insert({nome:$("mn").value.trim(),alvo:parseFloat($("ma").value),guardado:0});carregar()};return}
+ var p=Math.min(100,g.guardado/g.alvo*100);
+ el.innerHTML="<div><b>"+esc(g.nome)+"</b></div><div class=\"meta-bar\"><i style=\"width:"+p+'%"></i></div><small class="lbl">'+brl(+g.guardado)+" de "+brl(+g.alvo)+" ("+Math.round(p)+'%)</small><form id="mf" style="margin-top:12px"><div class="row"><label>Guardar agora (R$)<input id="mg" type="number" min="0.01" step="0.01" inputmode="decimal" required></label><button class="btn" type="submit" style="align-self:end">Adicionar</button></div></form><button class="x" id="mx" style="width:auto;font-size:14px">Excluir meta</button>';
+ $("mf").onsubmit=async function(e){e.preventDefault();await sb.from("metas").update({guardado:+g.guardado+parseFloat($("mg").value)}).eq("user_id",uid);carregar()};
+ $("mx").onclick=async function(){await sb.from("metas").delete().eq("user_id",uid);carregar()}}
+fillCats();
+</script>
+</body>
+</html>
